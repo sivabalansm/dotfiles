@@ -14,6 +14,16 @@ focus-follows-mouse.enabled = true
 # Mouse follows focus when focused monitor changes
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 
+# Start sketchybar
+after-startup-command = ['exec-and-forget sketchybar']
+
+# Sketchybar integration
+exec-on-workspace-change = [ '/bin/bash', '-c', 'sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE' ]
+
+[[on-window-detected]]
+    if.app-id = 'io.ungoogled-software.ungoogled-chromium'
+    run = ['move-node-to-workspace 5']
+
 [mode.main.binding]
     # See: https://nikitabobko.github.io/AeroSpace/goodies#open-a-new-window-with-applescript
     alt-t = 'exec-and-forget open -n /Applications/WezTerm.app'
@@ -77,10 +87,6 @@ on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
     alt-shift-c = 'reload-config'
 
     alt-r = 'mode resize'
-
-[[on-window-detected]]
-        if.app-id = 'com.chromium.Chromium'
-        run = 'move-node-to-workspace 5'
 
 [mode.resize.binding]
     h = 'resize width -50'
