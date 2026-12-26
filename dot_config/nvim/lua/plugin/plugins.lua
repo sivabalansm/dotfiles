@@ -1,79 +1,73 @@
-local leet_arg = "leetcode.nvim"
-return {
-	{ "neovim/nvim-lspconfig",
-	  config = function()
-		  require("plugin.config.lsp")
-	  end,
-	},
-	{ "mason-org/mason.nvim",
-            keys = {
-		    { "<Leader>m", ":Mason<CR>", desc = "Toggle Mason" },
-	    },
-	    config = function()
-		    require("mason").setup()
-	    end,
-    	},
-	{ "mason-org/mason-lspconfig.nvim",
-          dependencies = {
-                  { "mason-org/mason.nvim", opts = {} },
-                  "neovim/nvim-lspconfig",
-          },
-          config = function()
-                  require("mason-lspconfig").setup {
-                          automatic_enable = true,
-                          ensure_installed = { "lua_ls", "pyright", "cssls", "ts_ls", "clangd" },
-                  }
-          end,
-        },
-        { "nvim-telescope/telescope.nvim",
-            tag = "0.1.8",
-            dependencies = { "nvim-lua/plenary.nvim" },
-            config = function()
-                    require("plugin.keybind.telescope")
-            end,
-        },
-        { "hrsh7th/nvim-cmp",
-            dependencies = {
-               'neovim/nvim-lspconfig',
-               'hrsh7th/cmp-nvim-lsp',
-               'hrsh7th/cmp-buffer',
-               'hrsh7th/cmp-path',
-               'hrsh7th/cmp-cmdline',
-            },
-            config = function()
-                    require("plugin.config.cmp")
-            end,
-        },
-        { 'stevearc/conform.nvim',
-            opts = {},
-            config = function()
-                    require("plugin.config.conform")
-            end,
-        },
-        { 'nvim-lualine/lualine.nvim',
-            dependencies = { 'nvim-tree/nvim-web-devicons' },
-            config = function()
-                    require("plugin.config.lualine")
-            end,
-        },
-        { "kawre/leetcode.nvim",
-            dependencies = {
-                    "nvim-lua/plenary.nvim",
-                    "MunifTanjim/nui.nvim",
-                    "nvim-telescope/telescope.nvim"
-            },
-            lazy = leet_arg ~= vim.fn.argv(0, -1),
-            opts = { arg = leet_arg },
-        },
-        {
-          'mrcjkb/rustaceanvim',
-          version = '^8', -- Recommended
-          lazy = false, -- This plugin is already lazy
-        },
-        {
-          'nvim-tree/nvim-tree.lua',
-          config = function()
-                  require("plugin.config.nvim-tree")
-          end,
-        }
-}
+-- Helper functions
+local gh = function(repo) return "https://github.com/" .. repo end
+
+-- INSTALL PACKAGES
+vim.pack.add({
+        -- Nvim LSP: Default configs for all LSPs
+        gh("neovim/nvim-lspconfig"),
+
+        -- Mason: LSP manager
+        gh("mason-org/mason.nvim"),
+
+        -- Mason LSP config: auto enable the newly installed LSPs via Mason
+        gh("mason-org/mason-lspconfig.nvim"),
+
+        -- Telescope: Fast file traversal and grep
+        gh("nvim-telescope/telescope.nvim"),
+        gh("nvim-lua/plenary.nvim"),
+
+        -- Nvim Tree: File explorer side bar for nvim
+        gh("nvim-tree/nvim-tree.lua"),
+
+        -- Nvim Cmp: Auto complete for nvim
+        gh("hrsh7th/nvim-cmp"),
+        gh("hrsh7th/cmp-nvim-lsp"),
+        gh("hrsh7th/cmp-buffer"),
+        gh("hrsh7th/cmp-path"),
+        gh("hrsh7th/cmp-cmdline"),
+
+        -- Lualine: Pretty status bar for nvim
+        gh("nvim-lualine/lualine.nvim"),
+        gh("nvim-tree/nvim-web-devicons"),
+
+        -- Treesitter: Better syntax highlighting 
+        gh("nvim-treesitter/nvim-treesitter"),
+
+        -- Rustacean vim: Rust helper packages to make dev easy
+        gh("mrcjkb/rustaceanvim"),
+
+})
+
+-- SETUP & CONFIG
+
+-- Mason
+require("plugin.config.mason")
+
+-- Mason LSP config
+require("plugin.config.mason-lspconfig")
+
+-- Nvim LSP 
+require("plugin.config.lsp")
+
+-- Nvim Tree
+require("plugin.config.nvim-tree")
+
+-- Cmp
+require("plugin.config.cmp")
+
+-- Lualine
+require("plugin.config.lualine")
+
+-- Treesitter
+require("plugin.config.nvim-treesitter")
+
+
+-- KEYBINDS
+
+-- Mason
+require("plugin.keybind.mason")
+
+-- Telescope
+require("plugin.keybind.telescope")
+
+
