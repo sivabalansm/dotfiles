@@ -18,8 +18,8 @@
            "playwright": {
                    "type": "local",
                    "command": [
-                           "npx",
-                           "@playwright/mcp@latest"
+                           "node",
+                           "/Users/sivabalansm/.config/opencode/cloak-mcp-wrapper.mjs"
                    ],
                    "enabled": true
            }
